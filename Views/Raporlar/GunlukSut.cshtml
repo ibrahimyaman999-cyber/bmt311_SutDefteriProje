@@ -1,0 +1,27 @@
+@model IEnumerable<GunlukSutSatir>
+@{
+    ViewData["Title"] = "Günlük süt raporu";
+    var tarih = (DateOnly)ViewBag.Tarih;
+}
+<div class="kart">
+    <form method="get" class="row g-2 mb-3">
+        <div class="col-md-3">
+            <input type="date" name="tarih" class="form-control" value="@tarih.ToString("yyyy-MM-dd")" />
+        </div>
+        <div class="col-auto"><button class="btn btn-success">Getir</button></div>
+    </form>
+    <p>Bu rapor <code>sp_gunluk_sut_raporu</code> fonksiyonu ile alınır. Toplam: <b>@(((decimal)ViewBag.Toplam).ToString("N2")) lt</b></p>
+    <table class="table">
+        <thead><tr><th>Küpe no</th><th>Hayvan</th><th>Litre</th></tr></thead>
+        <tbody>
+        @foreach (var s in Model)
+        {
+            <tr>
+                <td>@s.kupe_no</td>
+                <td>@s.hayvan_adi</td>
+                <td>@s.litre.ToString("N2")</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>

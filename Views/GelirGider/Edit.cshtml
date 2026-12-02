@@ -1,0 +1,28 @@
+@model GelirGiderKayit
+@{
+    ViewData["Title"] = "Gelir-gider düzenle";
+}
+<div class="kart" style="max-width:560px">
+    <form asp-action="Edit" method="post">
+        <input type="hidden" asp-for="KayitId" />
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <div class="mb-3">
+            <label asp-for="KategoriId" class="form-label"></label>
+            <select asp-for="KategoriId" class="form-select" asp-items="ViewBag.KategoriId"></select>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Tarih" class="form-label"></label>
+            <input asp-for="Tarih" class="form-control" />
+        </div>
+        <div class="mb-3">
+            <label asp-for="Tutar" class="form-label"></label>
+            <input asp-for="Tutar" class="form-control" />
+        </div>
+        <div class="mb-3">
+            <label asp-for="Aciklama" class="form-label"></label>
+            <input asp-for="Aciklama" class="form-control" />
+        </div>
+        <button class="btn btn-success">Güncelle</button>
+        <a class="btn btn-secondary" asp-action="Index">Vazgeç</a>
+    </form>
+</div>

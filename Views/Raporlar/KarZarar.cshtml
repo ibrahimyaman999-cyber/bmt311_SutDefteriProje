@@ -1,0 +1,19 @@
+@model KarZararSatir
+@{
+    ViewData["Title"] = "Kâr-zarar raporu";
+    var b = (DateOnly)ViewBag.Baslangic;
+    var s = (DateOnly)ViewBag.Bitis;
+}
+<div class="kart" style="max-width:640px">
+    <form method="get" class="row g-2 mb-3">
+        <div class="col-md-5"><input type="date" name="baslangic" class="form-control" value="@b.ToString("yyyy-MM-dd")" /></div>
+        <div class="col-md-5"><input type="date" name="bitis" class="form-control" value="@s.ToString("yyyy-MM-dd")" /></div>
+        <div class="col-auto"><button class="btn btn-success">Getir</button></div>
+    </form>
+    <p>Bu rapor <code>sp_kar_zarar_raporu</code> fonksiyonu ile alınır.</p>
+    <div class="ozet-grid" style="grid-template-columns:1fr 1fr 1fr">
+        <div class="ozet"><span>Toplam gelir</span><strong>@Model.toplam_gelir.ToString("C")</strong></div>
+        <div class="ozet"><span>Toplam gider</span><strong>@Model.toplam_gider.ToString("C")</strong></div>
+        <div class="ozet"><span>Kâr / zarar</span><strong>@Model.kar_zarar.ToString("C")</strong></div>
+    </div>
+</div>

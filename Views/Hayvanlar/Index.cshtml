@@ -1,0 +1,45 @@
+@model IEnumerable<Hayvan>
+@{
+    ViewData["Title"] = "Hayvanlar";
+}
+<div class="kart">
+    <form method="get" class="row g-2 mb-3">
+        <div class="col-md-6">
+            <input name="q" value="@ViewBag.Arama" class="form-control" placeholder="Küpe no, ad veya cins ara" />
+        </div>
+        <div class="col-auto">
+            <button class="btn btn-outline-success">Ara</button>
+            <a class="btn btn-success" asp-action="Create">Yeni hayvan</a>
+        </div>
+    </form>
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Küpe no</th>
+                <th>Ad</th>
+                <th>Cins</th>
+                <th>Doğum tarihi</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var h in Model)
+        {
+            <tr>
+                <td>@h.KupeNo</td>
+                <td>@h.HayvanAdi</td>
+                <td>@h.Cins</td>
+                <td>@h.DogumTarihi?.ToString("dd.MM.yyyy")</td>
+                <td class="text-end">
+                    <a asp-action="Details" asp-route-id="@h.HayvanId">Detay</a> |
+                    <a asp-action="Edit" asp-route-id="@h.HayvanId">Düzenle</a>
+                    @if (User.IsInRole("Yonetici"))
+                    {
+                        <text> | </text><a asp-action="Delete" asp-route-id="@h.HayvanId">Sil</a>
+                    }
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>

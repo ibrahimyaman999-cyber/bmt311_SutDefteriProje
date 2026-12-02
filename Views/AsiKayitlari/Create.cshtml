@@ -1,0 +1,28 @@
+@model AsiKayit
+@{
+    ViewData["Title"] = "Aşı kaydı ekle";
+}
+<div class="kart" style="max-width:560px">
+    <p class="text-muted">Sonraki aşı tarihini boş bırakırsanız trigger 6 ay ekler.</p>
+    <form asp-action="Create" method="post">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <div class="mb-3">
+            <label asp-for="HayvanId" class="form-label"></label>
+            <select asp-for="HayvanId" class="form-select" asp-items="ViewBag.HayvanId"></select>
+        </div>
+        <div class="mb-3">
+            <label asp-for="AsiTurId" class="form-label"></label>
+            <select asp-for="AsiTurId" class="form-select" asp-items="ViewBag.AsiTurId"></select>
+        </div>
+        <div class="mb-3">
+            <label asp-for="AsiTarihi" class="form-label"></label>
+            <input asp-for="AsiTarihi" class="form-control" />
+        </div>
+        <div class="mb-3">
+            <label asp-for="SonrakiAsiTarihi" class="form-label"></label>
+            <input asp-for="SonrakiAsiTarihi" class="form-control" />
+        </div>
+        <button class="btn btn-success">Kaydet</button>
+        <a class="btn btn-secondary" asp-action="Index">Vazgeç</a>
+    </form>
+</div>

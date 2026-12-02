@@ -1,0 +1,11 @@
+﻿<script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+<script src="~/lib/jquery-validation-unobtrusive/dist/jquery.validate.unobtrusive.min.js"></script>
+<script>
+    $.validator.methods.number = function (value, element) {
+        return this.optional(element) || /^-?\d+(,\d+)?$/.test(value);
+    };
+    $.validator.methods.range = function (value, element, sinirlar) {
+        const sayi = Number(value.replace(",", "."));
+        return this.optional(element) || (sayi >= sinirlar[0] && sayi <= sinirlar[1]);
+    };
+</script>

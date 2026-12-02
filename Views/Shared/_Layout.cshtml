@@ -1,0 +1,70 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Süt Defteri</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <div class="app-shell">
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+            <aside class="sidebar">
+                <div class="brand">
+                    <span class="brand-mark">SD</span>
+                    <div>
+                        <strong>Süt Defteri</strong>
+                        <small>Çiftlik takip</small>
+                    </div>
+                </div>
+                <nav>
+                    <a asp-controller="Home" asp-action="Index">Ana sayfa</a>
+                    <a asp-controller="Hayvanlar" asp-action="Index">Hayvanlar</a>
+                    <a asp-controller="SutKayitlari" asp-action="Index">Süt kayıtları</a>
+                    <a asp-controller="AsiKayitlari" asp-action="Index">Aşı kayıtları</a>
+                    <a asp-controller="GelirGider" asp-action="Index">Gelir-gider</a>
+                    <div class="nav-label">Raporlar</div>
+                    <a asp-controller="Raporlar" asp-action="GunlukSut">Günlük süt</a>
+                    <a asp-controller="Raporlar" asp-action="AylikSut">Aylık süt</a>
+                    <a asp-controller="Raporlar" asp-action="GelirGider">Gelir-gider raporu</a>
+                    <a asp-controller="Raporlar" asp-action="KarZarar">Kâr-zarar</a>
+                    @if (User.IsInRole("Yonetici"))
+                    {
+                        <div class="nav-label">Yönetim</div>
+                        <a asp-controller="Kullanicilar" asp-action="Index">Kullanıcılar</a>
+                    }
+                </nav>
+            </aside>
+        }
+        <div class="main">
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <header class="topbar">
+                    <h1>@ViewData["Title"]</h1>
+                    <div class="user-box">
+                        <span>@User.Identity!.Name (@(User.IsInRole("Yonetici") ? "Yönetici" : "Personel"))</span>
+                        <a class="btn btn-sm btn-outline-light" asp-controller="Hesap" asp-action="Cikis">Çıkış</a>
+                    </div>
+                </header>
+            }
+            <main class="content">
+                @if (TempData["Mesaj"] != null)
+                {
+                    <div class="alert alert-success">@TempData["Mesaj"]</div>
+                }
+                @if (TempData["Hata"] != null)
+                {
+                    <div class="alert alert-danger">@TempData["Hata"]</div>
+                }
+                @RenderBody()
+            </main>
+        </div>
+    </div>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <partial name="_ValidationScriptsPartial" />
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

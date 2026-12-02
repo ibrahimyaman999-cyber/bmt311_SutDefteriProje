@@ -1,0 +1,11 @@
+@model SutKayit
+@{
+    ViewData["Title"] = "Süt kaydı sil";
+}
+<div class="kart" style="max-width:560px">
+    <p>@Model.Hayvan?.KupeNo - @Model.Tarih.ToString("dd.MM.yyyy") - @Model.Litre lt silinsin mi?</p>
+    <form asp-action="Delete" method="post">
+        <button class="btn btn-danger">Sil</button>
+        <a class="btn btn-secondary" asp-action="Index">Vazgeç</a>
+    </form>
+</div>

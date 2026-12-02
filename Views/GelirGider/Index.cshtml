@@ -1,0 +1,37 @@
+@model IEnumerable<GelirGiderKayit>
+@{
+    ViewData["Title"] = "Gelir-gider";
+}
+<div class="kart">
+    <form method="get" class="row g-2 mb-3">
+        <div class="col-md-6">
+            <input name="q" value="@ViewBag.Arama" class="form-control" placeholder="Kategori, tür veya açıklama ara" />
+        </div>
+        <div class="col-auto">
+            <button class="btn btn-outline-success">Ara</button>
+            <a class="btn btn-success" asp-action="Create">Yeni kayıt</a>
+        </div>
+    </form>
+    <table class="table table-striped">
+        <thead><tr><th>Tarih</th><th>Tür</th><th>Kategori</th><th>Tutar</th><th>Açıklama</th><th></th></tr></thead>
+        <tbody>
+        @foreach (var g in Model)
+        {
+            <tr>
+                <td>@g.Tarih.ToString("dd.MM.yyyy")</td>
+                <td>@g.Kategori?.IslemTuru</td>
+                <td>@g.Kategori?.KategoriAdi</td>
+                <td>@g.Tutar.ToString("C")</td>
+                <td>@g.Aciklama</td>
+                <td class="text-end">
+                    <a asp-action="Edit" asp-route-id="@g.KayitId">Düzenle</a>
+                    @if (User.IsInRole("Yonetici"))
+                    {
+                        <text> | </text><a asp-action="Delete" asp-route-id="@g.KayitId">Sil</a>
+                    }
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>

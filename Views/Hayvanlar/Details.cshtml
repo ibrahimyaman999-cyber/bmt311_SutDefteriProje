@@ -1,0 +1,36 @@
+@model Hayvan
+@{
+    ViewData["Title"] = "Hayvan detayı";
+}
+<div class="kart mb-3">
+    <p><b>Küpe no:</b> @Model.KupeNo</p>
+    <p><b>Ad:</b> @Model.HayvanAdi</p>
+    <p><b>Cins:</b> @Model.Cins</p>
+    <p><b>Doğum tarihi:</b> @Model.DogumTarihi?.ToString("dd.MM.yyyy")</p>
+    <a asp-action="Edit" asp-route-id="@Model.HayvanId" class="btn btn-success btn-sm">Düzenle</a>
+    <a asp-action="Index" class="btn btn-secondary btn-sm">Liste</a>
+</div>
+<div class="row">
+    <div class="col-md-6">
+        <div class="kart">
+            <h6>Süt kayıtları</h6>
+            <ul>
+                @foreach (var s in Model.SutKayitlari.OrderByDescending(x => x.Tarih))
+                {
+                    <li>@s.Tarih.ToString("dd.MM.yyyy") - @s.Litre.ToString("N2") lt</li>
+                }
+            </ul>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="kart">
+            <h6>Aşı kayıtları</h6>
+            <ul>
+                @foreach (var a in Model.AsiKayitlari.OrderByDescending(x => x.AsiTarihi))
+                {
+                    <li>@a.AsiTuru?.AsiAdi - @a.AsiTarihi.ToString("dd.MM.yyyy")</li>
+                }
+            </ul>
+        </div>
+    </div>
+</div>

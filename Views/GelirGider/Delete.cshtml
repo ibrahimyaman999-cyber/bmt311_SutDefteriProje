@@ -1,0 +1,11 @@
+@model GelirGiderKayit
+@{
+    ViewData["Title"] = "Gelir-gider sil";
+}
+<div class="kart" style="max-width:560px">
+    <p>@Model.Tarih.ToString("dd.MM.yyyy") - @Model.Kategori?.KategoriAdi - @Model.Tutar.ToString("C") silinsin mi?</p>
+    <form asp-action="Delete" method="post">
+        <button class="btn btn-danger">Sil</button>
+        <a class="btn btn-secondary" asp-action="Index">Vazgeç</a>
+    </form>
+</div>

@@ -1,0 +1,12 @@
+@model Hayvan
+@{
+    ViewData["Title"] = "Hayvan sil";
+}
+<div class="kart" style="max-width:560px">
+    <p><strong>@Model.KupeNo</strong> küpe nolu hayvan silinsin mi?</p>
+    <form asp-action="Delete" method="post">
+        <input type="hidden" asp-for="HayvanId" />
+        <button class="btn btn-danger">Sil</button>
+        <a class="btn btn-secondary" asp-action="Index">Vazgeç</a>
+    </form>
+</div>

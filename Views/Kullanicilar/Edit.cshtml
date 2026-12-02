@@ -1,0 +1,24 @@
+@model KullaniciFormViewModel
+@{
+    ViewData["Title"] = "Kullanıcı düzenle";
+}
+<div class="kart" style="max-width:560px">
+    <form asp-action="Edit" method="post">
+        <input type="hidden" asp-for="KullaniciId" />
+        <div class="mb-3">
+            <label asp-for="KullaniciAdi" class="form-label"></label>
+            <input asp-for="KullaniciAdi" class="form-control" />
+        </div>
+        <div class="mb-3">
+            <label asp-for="Sifre" class="form-label"></label>
+            <input asp-for="Sifre" class="form-control" />
+            <small class="text-muted">Boş bırakılırsa şifre değişmez.</small>
+        </div>
+        <div class="mb-3">
+            <label asp-for="RolId" class="form-label"></label>
+            <select asp-for="RolId" class="form-select" asp-items="ViewBag.RolId"></select>
+        </div>
+        <button class="btn btn-success">Güncelle</button>
+        <a class="btn btn-secondary" asp-action="Index">Vazgeç</a>
+    </form>
+</div>

@@ -1,0 +1,34 @@
+﻿@using SutDefteri.Models
+@{
+    ViewData["Title"] = "Ana sayfa";
+    var asilar = (List<AsiKayit>)ViewBag.YaklasanAsilar;
+}
+<div class="ozet-grid">
+    <div class="ozet"><span>Hayvan sayısı</span><strong>@ViewBag.HayvanSayisi</strong></div>
+    <div class="ozet"><span>Bugünkü süt (lt)</span><strong>@(((decimal)ViewBag.BugunSut).ToString("N2"))</strong></div>
+    <div class="ozet"><span>Bu ay gelir</span><strong>@(((decimal)ViewBag.AyGelir).ToString("C"))</strong></div>
+    <div class="ozet"><span>Bu ay gider</span><strong>@(((decimal)ViewBag.AyGider).ToString("C"))</strong></div>
+</div>
+<div class="kart">
+    <h5>Yaklaşan aşılar (14 gün)</h5>
+    @if (!asilar.Any())
+    {
+        <p class="text-muted mb-0">Yaklaşan aşı kaydı yok.</p>
+    }
+    else
+    {
+        <table class="table table-sm">
+            <thead><tr><th>Hayvan</th><th>Aşı</th><th>Sonraki tarih</th></tr></thead>
+            <tbody>
+            @foreach (var a in asilar)
+            {
+                <tr>
+                    <td>@a.Hayvan?.KupeNo @a.Hayvan?.HayvanAdi</td>
+                    <td>@a.AsiTuru?.AsiAdi</td>
+                    <td>@a.SonrakiAsiTarihi?.ToString("dd.MM.yyyy")</td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    }
+</div>

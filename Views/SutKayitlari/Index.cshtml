@@ -1,0 +1,36 @@
+@model IEnumerable<SutKayit>
+@{
+    ViewData["Title"] = "Süt kayıtları";
+}
+<div class="kart">
+    <form method="get" class="row g-2 mb-3">
+        <div class="col-md-6">
+            <input name="q" value="@ViewBag.Arama" class="form-control" placeholder="Küpe no veya hayvan adı ara" />
+        </div>
+        <div class="col-auto">
+            <button class="btn btn-outline-success">Ara</button>
+            <a class="btn btn-success" asp-action="Create">Yeni süt kaydı</a>
+        </div>
+    </form>
+    <table class="table table-striped">
+        <thead><tr><th>Tarih</th><th>Küpe no</th><th>Hayvan</th><th>Litre</th><th></th></tr></thead>
+        <tbody>
+        @foreach (var s in Model)
+        {
+            <tr>
+                <td>@s.Tarih.ToString("dd.MM.yyyy")</td>
+                <td>@s.Hayvan?.KupeNo</td>
+                <td>@s.Hayvan?.HayvanAdi</td>
+                <td>@s.Litre.ToString("N2")</td>
+                <td class="text-end">
+                    <a asp-action="Edit" asp-route-id="@s.SutKayitId">Düzenle</a>
+                    @if (User.IsInRole("Yonetici"))
+                    {
+                        <text> | </text><a asp-action="Delete" asp-route-id="@s.SutKayitId">Sil</a>
+                    }
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>

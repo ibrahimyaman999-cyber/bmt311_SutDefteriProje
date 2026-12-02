@@ -1,0 +1,27 @@
+@model IEnumerable<GelirGiderRaporSatir>
+@{
+    ViewData["Title"] = "Gelir-gider raporu";
+    var b = (DateOnly)ViewBag.Baslangic;
+    var s = (DateOnly)ViewBag.Bitis;
+}
+<div class="kart">
+    <form method="get" class="row g-2 mb-3">
+        <div class="col-md-3"><input type="date" name="baslangic" class="form-control" value="@b.ToString("yyyy-MM-dd")" /></div>
+        <div class="col-md-3"><input type="date" name="bitis" class="form-control" value="@s.ToString("yyyy-MM-dd")" /></div>
+        <div class="col-auto"><button class="btn btn-success">Getir</button></div>
+    </form>
+    <p>Bu rapor <code>sp_gelir_gider_raporu</code> fonksiyonu ile alınır.</p>
+    <table class="table">
+        <thead><tr><th>Tür</th><th>Kategori</th><th>Toplam</th></tr></thead>
+        <tbody>
+        @foreach (var r in Model)
+        {
+            <tr>
+                <td>@r.islem_turu</td>
+                <td>@r.kategori_adi</td>
+                <td>@r.toplam.ToString("C")</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>

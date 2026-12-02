@@ -1,0 +1,31 @@
+@model IEnumerable<Kullanici>
+@{
+    ViewData["Title"] = "Kullanıcılar";
+}
+<div class="kart">
+    <form method="get" class="row g-2 mb-3">
+        <div class="col-md-6">
+            <input name="q" value="@ViewBag.Arama" class="form-control" placeholder="Kullanıcı adı veya rol ara" />
+        </div>
+        <div class="col-auto">
+            <button class="btn btn-outline-success">Ara</button>
+            <a class="btn btn-success" asp-action="Create">Yeni kullanıcı</a>
+        </div>
+    </form>
+    <table class="table">
+        <thead><tr><th>Kullanıcı adı</th><th>Rol</th><th></th></tr></thead>
+        <tbody>
+        @foreach (var k in Model)
+        {
+            <tr>
+                <td>@k.KullaniciAdi</td>
+                <td>@k.Rol?.RolAdi</td>
+                <td class="text-end">
+                    <a asp-action="Edit" asp-route-id="@k.KullaniciId">Düzenle</a> |
+                    <a asp-action="Delete" asp-route-id="@k.KullaniciId">Sil</a>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>
